@@ -1,59 +1,268 @@
-CampusRadarBD  (PHP + MySQL, MVC)
+# CampusRadar BD
 
-Setup (XAMPP, localhost)
-1. Extract the folder CampusRadarBD into C:\xampp\htdocs.
-2. Start Apache and MySQL. Open http://localhost/phpmyadmin.
-3. Import the four files with the Import tab (any order):
-     databasenuha.sql    sign in, sign up, forgot / reset password  (campusradar_nuha)
-     databaseabid.sql    students: profile, saved events, registrations (campusradar_abid)
-     databasenishad.sql  organizers: organizations, members, events (campusradar_nishad)
-     databasesiddik.sql  admin: settings, reports, audit log (campusradar_siddik)
-   Each file creates its own database. The four databases are used together,
-   so import all four. Nothing is dropped.
-4. Open http://localhost/CampusRadarBD/  (shows the About page).
+CampusRadar BD is a web-based university event discovery and management platform designed for students, organizers, and administrators across Bangladesh.
 
-First admin login (created by databasenuha.sql)
-   Email: admin@campusradar.bd    Password: Admin@12345    Account type: Admin
-   Change this password for any real use.
-There is no sample data. Everything you see is created by users:
-   sign up as an Organizer -> admin verifies the organization (Organizations page)
-   -> organizer creates an event -> admin approves it (Event moderation)
-   -> students find it in Browse events, save it, register and report it.
+The platform allows students to discover opportunities, save events, track deadlines, and manage registrations. Organizers can publish and manage events, while administrators oversee platform activities and maintain the quality of event listings.
 
-Folders (MVC - every page has one file in each of View, Controller and Model, same name)
-   View/        login.php, student-browse.php ...  only HTML + small PHP echo (one per old HTML page,
-                plus header, sidebar, footer, auth-left parts). Each View starts by including its Controller.
-   Controller/  login.php, student-browse.php ...  PHP validation and every action of that page:
-                form posts (hidden field "action"), AJAX calls and JSON answers, CSV downloads,
-                redirects, and the data the View shows.
-   Model/       login.php, student-browse.php ...  only SQL for that page. Database.php = the connection.
-   assets/css   your four style files (+ style-common.css)
-   assets/js    your JavaScript file of each page (same names as before, now validating the PHP forms
-                and calling the Controllers by AJAX) + ajax.js helper
-   assets/images, assets/prototype  (your original HTML/CSS/JS version, untouched, for reference)
-   auth.php     session, CSRF token, login and role checks
-   helpers.php  small helper functions, lists and labels
+---
 
-What uses what
-   Sessions    login state, role, flash messages, CSRF token
-   Cookies     "Remember my email" on the login page (30 days, email only)
-   CRUD        events (create/read/update/delete/archive), saved events, registrations,
-               profile, organization + members, accounts, reports, settings
-   AJAX/JSON   email check on sign up, live event search, star (save) button,
-               remove saved event, change registration status, suspend/activate account
-   CSV         Download my data, Export registrations, Export accounts
+## 🚀 Features
 
-Settings page (admin) really changes behaviour
-   registration off -> sign up blocked        verification on -> only verified
-   organizations can submit events            review on -> events wait for approval
-   expire on -> past events hidden            online off -> no Online events
-   reminders -> only stored (no e-mail sending is built)
+### Student
+- Personalized student dashboard
+- Browse and search university events
+- Filter events by category, location, and date
+- Save and remove favorite events
+- Individual and team registration
+- Registration status tracking
+- Upcoming deadline tracking
+- Event reporting
+- Profile and password management
+- Download registration history as CSV
 
-Notes
-- XAMPP defaults: localhost, root, empty password. If yours differ, edit Model/Database.php.
-- PHP 8 with mysqli is required.
-- The database user needs access to all four databases (root has it).
-- Forgot password: XAMPP has no mail server, so the reset page opens straight away.
-  Before putting the site online, e-mail the link instead (Controller/forgotValidation.php),
-  otherwise anyone who knows an email address could reset that account.
-- Not included (local project): HTTPS, login rate limiting, e-mail sending.
+### Organizer
+- Organizer dashboard
+- Create, update, and delete events
+- Save drafts and submit events for approval
+- Manage event registrations
+- Update participant registration status
+- Organization profile management
+- Team member management
+- Export participant information as CSV
+
+### Administrator
+- Administrative dashboard
+- User account management
+- Organization verification
+- Event approval and moderation
+- Report investigation
+- Platform settings management
+- Account suspension and activation
+- Administrative audit logs
+
+### Authentication
+- User registration and login
+- Role-based authentication
+- Forgot and reset password
+- Email availability checking
+- Session and cookie management
+- Client-side and server-side validation
+
+---
+
+## 🛠️ Technologies Used
+
+| Technology | Purpose |
+|------------|---------|
+| HTML5 | Website structure |
+| CSS3 | Styling and layout |
+| JavaScript | Interactivity and client-side validation |
+| PHP | Server-side application logic |
+| MySQL | Database management |
+| AJAX | Asynchronous communication |
+| JSON | Data exchange |
+| MVC | Application architecture |
+| XAMPP | Local development environment |
+| Git and GitHub | Version control and collaboration |
+
+---
+
+## 🏗️ Project Architecture
+
+The project follows the Model-View-Controller (MVC) architectural pattern.
+
+| Component | Responsibility |
+|-----------|----------------|
+| Model | Database queries and CRUD operations |
+| View | User interface and data presentation |
+| Controller | Request handling, validation, and application logic |
+
+### Project Structure
+
+| File or Directory | Description |
+|-------------------|-------------|
+| `Controller/` | PHP controllers and request processing |
+| `Model/` | Database connection and database operations |
+| `View/` | Application pages and user interfaces |
+| `assets/css/` | Stylesheets |
+| `assets/js/` | JavaScript and AJAX functionality |
+| `assets/images/` | Website images and logo |
+| `auth.php` | Authentication, authorization, and CSRF protection |
+| `helpers.php` | Reusable PHP functions |
+| `index.php` | Main website entry point |
+
+---
+
+## 🗄️ Database Structure
+
+CampusRadar BD uses four interconnected MySQL databases containing 12 tables.
+
+| Database | Purpose |
+|----------|---------|
+| `campusradar_abid` | Student management |
+| `campusradar_nuha` | Authentication and user management |
+| `campusradar_nishad` | Organization and event management |
+| `campusradar_siddik` | Administration and moderation |
+
+### Student Database
+- `student_profiles`
+- `saved_events`
+- `registrations`
+
+### Authentication Database
+- `users`
+- `password_resets`
+- `universities`
+
+### Organizer Database
+- `organizations`
+- `org_members`
+- `events`
+
+### Administrator Database
+- `platform_settings`
+- `reports`
+- `audit_log`
+
+---
+
+## 🔄 Application Workflow
+
+```mermaid
+flowchart TD
+    A[User Registration and Login] --> B{Account Type}
+    B --> C[Student]
+    B --> D[Organizer]
+    B --> E[Administrator]
+
+    C --> F[Browse Events]
+    F --> G[Save or Register]
+
+    D --> H[Create Events]
+    H --> I[Submit for Review]
+
+    E --> J[Verify Organizations]
+    E --> K[Moderate Events]
+
+    I --> K
+    K --> L[Publish Approved Events]
+    L --> F
+```
+
+The workflow illustrates the default platform settings.
+
+---
+
+## 🔐 Web Security
+
+The following security mechanisms are implemented in the application.
+
+- Password hashing and verification
+- MySQLi prepared statements
+- Cross-Site Request Forgery (CSRF) protection
+- HTML output escaping
+- Role-based access control
+- Session ID regeneration
+- Server-side input validation
+- Password reset token expiration
+- HTTP-only cookies
+
+> **Important:** This project is configured for local development. The password recovery process requires email verification before public deployment.
+
+---
+
+## ⚡ AJAX and JSON Implementation
+
+AJAX and JSON are used to update selected features without reloading the entire webpage.
+
+- Real-time email availability checking
+- Live event search
+- Saving and removing events
+- Registration status updates
+- User account suspension and activation
+
+---
+
+## ⚙️ Installation and Setup
+
+### Prerequisites
+
+- XAMPP
+- PHP 8.x
+- MySQL or MariaDB
+- Web browser
+
+### Step 1 — Download the Project
+
+Clone the repository or download the ZIP file and extract it.
+
+### Step 2 — Configure the Project
+
+Place the `CampusRadarBD` folder inside the XAMPP `htdocs` directory.
+
+### Step 3 — Start XAMPP
+
+Start the following services.
+
+- Apache
+- MySQL
+
+### Step 4 — Import the Databases
+
+Open [phpMyAdmin](http://localhost/phpmyadmin/) and import all four SQL files.
+
+- `databaseabid.sql`
+- `databasenuha.sql`
+- `databasenishad.sql`
+- `databasesiddik.sql`
+
+### Step 5 — Configure Database Connection
+
+Update the database credentials in `Model/Database.php` if necessary.
+
+### Step 6 — Run the Application
+
+Open the following URL in your browser.
+
+[http://localhost/CampusRadarBD/](http://localhost/CampusRadarBD/)
+
+The initial administrator account information is available in `databasenuha.sql`.
+
+---
+
+## 👥 Team Members and Contributions
+
+| Name | Role | Responsibilities |
+|------|------|------------------|
+| **Abid Hasan** | Team Leader | Main website index page, student dashboard, event discovery, saved events, registration management, profile management, database development, project coordination, integration, and technical support for all team members |
+| **Nuha** | Team Member | Authentication system, registration, login, password recovery, form validation, and authentication database |
+| **Nishad** | Team Member | Organizer dashboard, event management, organization management, registration management, and organizer database |
+| **Siddik** | Team Member | Administrator dashboard, account management, event moderation, organization verification, reports, platform settings, and audit logs |
+
+---
+
+## 🎯 Future Improvements
+
+- Email-based password recovery
+- Automated deadline reminders
+- Online payment gateway integration
+- AI-based event recommendations
+- Calendar integration
+- Mobile application development
+- Real-time notifications
+
+---
+
+## 🎓 Academic Information
+
+**Project:** CampusRadar BD
+
+**Course:** Web Technologies
+
+**Department:** Computer Science and Engineering
+
+**University:** American International University-Bangladesh (AIUB)
+
+---
+
+**CampusRadar BD — Every Campus. Every Opportunity.**
