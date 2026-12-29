@@ -6,7 +6,7 @@ The platform allows students to discover opportunities, save events, track deadl
 
 ---
 
-## 🚀 Features
+## Features
 
 ### Student
 - Personalized student dashboard
@@ -50,7 +50,7 @@ The platform allows students to discover opportunities, save events, track deadl
 
 ---
 
-## 🛠️ Technologies Used
+## Technologies Used
 
 | Technology | Purpose |
 |------------|---------|
@@ -67,7 +67,7 @@ The platform allows students to discover opportunities, save events, track deadl
 
 ---
 
-## 🏗️ Project Architecture
+## Project Architecture
 
 The project follows the Model-View-Controller (MVC) architectural pattern.
 
@@ -93,7 +93,7 @@ The project follows the Model-View-Controller (MVC) architectural pattern.
 
 ---
 
-## 🗄️ Database Structure
+## Database Structure
 
 CampusRadar BD uses four interconnected MySQL databases containing 12 tables.
 
@@ -126,7 +126,7 @@ CampusRadar BD uses four interconnected MySQL databases containing 12 tables.
 
 ---
 
-## 🔄 Application Workflow
+## Application Workflow
 
 ```mermaid
 flowchart TD
@@ -153,7 +153,7 @@ The workflow illustrates the default platform settings.
 
 ---
 
-## 🔐 Web Security
+## Web Security
 
 The following security mechanisms are implemented in the application.
 
@@ -171,7 +171,7 @@ The following security mechanisms are implemented in the application.
 
 ---
 
-## ⚡ AJAX and JSON Implementation
+## AJAX and JSON Implementation
 
 AJAX and JSON are used to update selected features without reloading the entire webpage.
 
@@ -183,7 +183,7 @@ AJAX and JSON are used to update selected features without reloading the entire 
 
 ---
 
-## ⚙️ Installation and Setup
+## Installation and Setup
 
 ### Prerequisites
 
@@ -230,7 +230,7 @@ The initial administrator account information is available in `databasenuha.sql`
 
 ---
 
-## 👥 Team Members and Contributions
+## Team Members and Contributions
 
 | Name | Role | Responsibilities |
 |------|------|------------------|
@@ -241,7 +241,7 @@ The initial administrator account information is available in `databasenuha.sql`
 
 ---
 
-## 🎯 Future Improvements
+## Future Improvements
 
 - Email-based password recovery
 - Automated deadline reminders
@@ -253,7 +253,7 @@ The initial administrator account information is available in `databasenuha.sql`
 
 ---
 
-## 🎓 Academic Information
+## Academic Information
 
 **Project:** CampusRadar BD
 
