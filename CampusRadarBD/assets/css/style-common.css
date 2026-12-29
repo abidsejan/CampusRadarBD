@@ -1,0 +1,65 @@
+/* CampusRadar BD - small extra styles used by the PHP pages.
+   Loaded after the page's own style-*.css file. */
+
+/* messages */
+.flash {
+    margin: 0 0 16px 0;
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+}
+.flash.success { background-color: #eaf6ef; color: #1a6b58; }
+.flash.error { background-color: #fbdcd6; color: #c0392b; }
+.form-errors { color: #c0392b; font-size: 13px; margin: 10px 0 0 0; }
+.error { color: #c0392b; font-size: 12px; display: block; margin-top: 4px; }
+.hint { font-size: 12px; color: #5d7770; display: block; margin-top: 4px; }
+.hint.bad { color: #c0392b; }
+.hint.good { color: #1a6b58; }
+
+/* shared helpers (some of the four style files miss them) */
+.muted { color: #5d7770; }
+.small { font-size: 12px; }
+.grey { background-color: #eef1ef; color: #5d7770; }
+.bg-blue { background-color: #dbe8fb; }
+.bg-purple { background-color: #e6e0fa; }
+.bg-orange { background-color: #ffc94d; }
+.bg-pink { background-color: #fbdcd6; }
+.bg-lime { background-color: #d5e8c8; }
+
+/* a button inside a form that must look like a link (logout, delete...) */
+form.inline { display: inline; margin: 0; }
+.link-button {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    font-size: inherit;
+    text-align: left;
+    color: #1a6b58;
+}
+.link-button:hover { text-decoration: underline; }
+.link-button.danger { color: #c0392b; }
+.logout.link-button { color: #c0392b; }
+.btn-small { padding: 6px 12px; font-size: 12px; }
+
+/* table cells with several actions */
+.actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.data-table select { width: auto; padding: 6px 8px; font-size: 12px; }
+.empty { padding: 20px; text-align: center; color: #5d7770; }
+
+/* live search list under a search box */
+.live-results { margin: 0 0 14px 0; font-size: 13px; }
+.live-results p { margin: 4px 0; }
+
+/* event detail page */
+.event-hero { padding: 18px; border-radius: 16px; font-size: 11px; font-weight: bold; letter-spacing: 1px; margin-bottom: 16px; }
+.detail-list { margin: 0; padding: 0; list-style: none; }
+.detail-list li { padding: 8px 0; border-bottom: 1px solid #eef1ef; font-size: 13px; }
+.detail-list li:last-child { border-bottom: none; }
+.detail-list b { display: inline-block; width: 150px; }
+.star.on { background-color: #ffc94d; }
+
+/* auth pages: check box row and select */
+.check-row { display: flex; gap: 8px; align-items: center; margin-top: 14px; font-weight: normal; }
+.check-row input { width: auto; }
+.hidden { display: none; }
